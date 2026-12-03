@@ -12,81 +12,81 @@
 }
 body {
   font-family: Inter;
-  @apply bg-body
+  @apply bg-body;
 }
 .login-sec {
-  @apply flex items-center flex-col gap-10 justify-center h-dvh text-[#68779B]
+  @apply flex items-center flex-col gap-10 justify-center h-dvh text-[#68779B];
 }
 .login-div1 {
-  @apply bg-white lg:grid grid-cols-2 items-center justify-center drop-shadow-2xl rounded-2xl
+  @apply bg-white lg:grid grid-cols-2 items-center justify-center drop-shadow-2xl rounded-2xl;
 }
 .login-div2 {
-  @apply h-full flex flex-col gap-2 justify-evenly p-5 lg:p-15
+  @apply h-full flex flex-col gap-2 justify-evenly p-5 lg:p-15;
 }
 .login-div-h1 {
-  @apply flex text-2xl lg:text-4xl font-bold text-black items-center
+  @apply flex text-2xl lg:text-4xl font-bold text-black items-center;
 }
 .login-div-input {
-  @apply border-2 text-[black] rounded-lg p-2 focus:outline-[blue] focus:border-0 border-[blue]
+  @apply border-2 text-[black] rounded-lg p-2 focus:outline-[blue] focus:border-0 border-[blue];
 }
 .login-div-button {
-  @apply bg-linear-to-t cursor-pointer hover:opacity-90 active:opacity-80 from-primary-600 to-[#6240D8] flex items-center justify-center gap-3 rounded-md py-2 text-white
+  @apply bg-linear-to-t cursor-pointer hover:opacity-90 active:opacity-80 from-primary-600 to-[#6240D8] flex items-center justify-center gap-3 rounded-md py-2 text-white;
 }
 .login-div3 {
-  @apply hidden lg:flex flex-col h-full rounded-2xl items-center gap-3 justify-center p-15 bg-linear-to-r from-primary-600 to-[#6240D8]
+  @apply hidden lg:flex flex-col h-full rounded-2xl items-center gap-3 justify-center p-15 bg-linear-to-r from-primary-600 to-[#6240D8];
 }
 .heading {
-  @apply fixed left-1/2 -translate-x-1/2 backdrop-blur-xl bg-white/40 flex justify-between items-center w-[95dvw]  my-2 drop-shadow-sm p-5 rounded-3xl z-10
+  @apply fixed left-1/2 -translate-x-1/2 backdrop-blur-xl bg-white/40 flex justify-between items-center w-[95dvw]  my-2 drop-shadow-sm p-5 rounded-3xl z-10;
 }
 .banner {
-  @apply bg-primary-500 flex w-[93dvw] mx-auto rounded-2xl text-white p-7
+  @apply bg-primary-500 flex w-[93dvw] mx-auto rounded-2xl text-white p-7;
 }
 .active-link {
-  @apply text-white bg-primary-600 px-1 rounded-md
+  @apply text-white bg-primary-600 px-1 rounded-md;
 }
-li{
-  @apply transition-all duration-300 ease-linear px-1 py-1
+li {
+  @apply transition-all duration-300 ease-linear px-1 py-1;
 }
 
 li:hover {
-  @apply text-white bg-primary-600 rounded-md cursor-pointer
+  @apply text-white bg-primary-600 rounded-md cursor-pointer;
 }
 .cards {
-  @apply bg-white rounded-xl drop-shadow-xl z-0 p-5
+  @apply bg-white rounded-xl drop-shadow-xl z-0 p-5;
 }
 
 .activity {
-  @apply bg-white mt-10 mb-20 w-[85dvw] mx-auto rounded-2xl drop-shadow-2xl p-6
+  @apply bg-white mt-10 mb-20 w-[85dvw] mx-auto rounded-2xl drop-shadow-2xl p-6;
 }
 .active-trans {
-  @apply bg-[#5B35D5] text-white px-1 rounded-md
+  @apply bg-[#5B35D5] text-white px-1 rounded-md;
 }
 .active-with {
-  @apply bg-[#1250d6] text-white px-1 rounded-md
+  @apply bg-[#1250d6] text-white px-1 rounded-md;
 }
 .active-dep {
-  @apply bg-[#2f8f34] text-white px-1 rounded-md
+  @apply bg-[#2f8f34] text-white px-1 rounded-md;
 }
 
 .transfer-op:hover {
-  @apply bg-[#5B35D5] text-white transition-all duration-300 ease-linear
+  @apply bg-[#5B35D5] text-white transition-all duration-300 ease-linear;
 }
 .withdraw-op:hover {
-  @apply bg-[#1250d6] text-white transition-all duration-300 ease-linear
+  @apply bg-[#1250d6] text-white transition-all duration-300 ease-linear;
 }
 .deposit-op:hover {
-  @apply bg-[#2f8f34] text-white transition-all duration-300 ease-linear
+  @apply bg-[#2f8f34] text-white transition-all duration-300 ease-linear;
 }
 
 #list {
-  @apply grid gap-2 mt-3 text-[#17213D]
+  @apply grid gap-2 mt-3 text-[#17213D];
 }
 
 #list li {
-  @apply bg-transparent border-t border-b p-1
+  @apply bg-transparent border-t border-b p-1;
 }
 #list li:hover {
-  @apply text-purple-700 bg-[#d7dbee] px-3 pb-1 rounded-md
+  @apply text-purple-700 bg-[#d7dbee] px-3 pb-1 rounded-md;
 }
 /* button:hover {
   transition: 300ms ease-in-out all;

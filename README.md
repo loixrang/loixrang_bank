@@ -8,27 +8,27 @@ Loixrang Bank is a browser-based banking interface created as a JavaScript learn
 
 ## Features
 
-* User login system
-* Account balance management
-* Show and hide account balance
-* Deposit functionality with validation
-* Withdrawal functionality with PIN validation
-* Insufficient funds checking
-* Bank transfer functionality
-* Predefined accounts for testing transfers
-* Transaction history
-* Persistent data using LocalStorage
-* Responsive layout for desktop and mobile
-* Mobile navigation menu
-* Interactive UI and transaction states
+- User login system
+- Account balance management
+- Show and hide account balance
+- Deposit functionality with validation
+- Withdrawal functionality with PIN validation
+- Insufficient funds checking
+- Bank transfer functionality
+- Predefined accounts for testing transfers
+- Transaction history
+- Persistent data using LocalStorage
+- Responsive layout for desktop and mobile
+- Mobile navigation menu
+- Interactive UI and transaction states
 
 ## Built With
 
-* HTML5
-* JavaScript (ES Modules)
-* Tailwind CSS
-* Vite
-* LocalStorage API
+- HTML5
+- JavaScript (ES Modules)
+- Tailwind CSS
+- Vite
+- LocalStorage API
 
 ## Getting Started
 
@@ -79,10 +79,10 @@ The application currently uses the browser's LocalStorage API instead of a backe
 
 The application stores information such as:
 
-* Username
-* Account balance
-* Login state
-* Transaction history
+- Username
+- Account balance
+- Login state
+- Transaction history
 
 This allows account information and transaction history to remain available after refreshing the page or reopening the application in the same browser.
 
@@ -109,11 +109,11 @@ Account information and transaction data are stored in LocalStorage, while the b
 
 Do not enter real:
 
-* Bank account information
-* Banking PINs
-* Passwords
-* Financial information
-* Personally identifiable information
+- Bank account information
+- Banking PINs
+- Passwords
+- Financial information
+- Personally identifiable information
 
 A production banking application would require a secure backend, proper authentication and authorization, encrypted communication, server-side transaction validation, secure credential handling, a database, and additional security controls.
 
@@ -121,20 +121,20 @@ A production banking application would require a secure backend, proper authenti
 
 This project was built to practice and improve my JavaScript skills, particularly:
 
-* DOM manipulation
-* Event listeners
-* Functions
-* Objects and arrays
-* Array methods
-* Form validation
-* Conditional logic
-* LocalStorage
-* Dynamic element creation
-* State management
-* ES modules
-* Responsive UI development
-* Vite
-* Tailwind CSS
+- DOM manipulation
+- Event listeners
+- Functions
+- Objects and arrays
+- Array methods
+- Form validation
+- Conditional logic
+- LocalStorage
+- Dynamic element creation
+- State management
+- ES modules
+- Responsive UI development
+- Vite
+- Tailwind CSS
 
 The project was developed incrementally, with each feature building on the previous version.
 
@@ -142,25 +142,25 @@ The project was developed incrementally, with each feature building on the previ
 
 Some features I may add in future versions include:
 
-* Backend integration
-* Database persistence
-* Proper authentication
-* Password and PIN hashing
-* Multiple user profiles
-* Account creation
-* Transaction timestamps
-* Transaction categories
-* Transaction search and filtering
-* Transfer confirmation screens
-* Dark mode
-* Spending analytics
-* API integration
-* Automated tests
-* Improved accessibility
+- Backend integration
+- Database persistence
+- Proper authentication
+- Password and PIN hashing
+- Multiple user profiles
+- Account creation
+- Transaction timestamps
+- Transaction categories
+- Transaction search and filtering
+- Transfer confirmation screens
+- Dark mode
+- Spending analytics
+- API integration
+- Automated tests
+- Improved accessibility
 
 ## Live Demo
 
-https://loixrang-bank.vercel.app
+https://bank.loixrang.com
 
 ## Author
 

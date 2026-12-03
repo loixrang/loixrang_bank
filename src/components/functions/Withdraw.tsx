@@ -1,12 +1,13 @@
+import axios from "axios";
 import { useState } from "react";
-import { useOutletContext } from "react-router-dom";
 
-const Withdraw = () => {
-  const [balance, setBalance] =
-    useOutletContext<[number, React.Dispatch<React.SetStateAction<number>>]>();
-  const [recent, setHistory] = useState<string[]>(() =>
-    JSON.parse(localStorage.getItem("history") || "[]"),
-  );
+interface Balance {
+  loadBalance: () => Promise<void>;
+  getBalance: number;
+}
+
+const Withdraw = ({ loadBalance, getBalance }: Balance) => {
+  const balance = Number(getBalance);
   function styling(
     style: CSSStyleDeclaration,
     scale: number,
@@ -29,13 +30,13 @@ const Withdraw = () => {
   const handlePin = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (isNaN(Number(e.target.value))) {
       styling(e.target.style, 1.05, "red");
-      return
+      return;
     } else {
       styling(e.target.style, 1, "blue");
       setPin(Number(e.target.value));
     }
   };
-  const withdraw = () => {
+  const withdraw = async () => {
     if (pin === undefined) {
       setMessage("Pin is empty");
     } else if (amount < 100) {
@@ -50,15 +51,19 @@ const Withdraw = () => {
       pin >= 1000 &&
       pin <= 9999
     ) {
-      setMessage(`Withdrawal of N${amount} is succesful`);
-      const newBalance = balance - amount;
-      const activity: string[] = [...recent, `You withdrawed N${amount}`];
-      setAmount(0);
-      setPin(0);
-      setBalance(newBalance);
-      localStorage.setItem("history", JSON.stringify(activity));
-      localStorage.setItem("balance", JSON.stringify(newBalance));
-      setHistory(activity);
+      try {
+        await axios.post("/api/withdraw", {
+          amount: amount,
+          pin: pin,
+        });
+        loadBalance();
+        setAmount(0);
+        setPin(0);
+        setMessage(`Withdrawal of N${amount} is succesful`);
+      }
+      catch (error) {
+        setMessage(`Wrong pin, try again`)
+      }
     }
   };
   return (

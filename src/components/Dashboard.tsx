@@ -1,24 +1,44 @@
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import Banner from "./Banner";
 import Header from "./Header";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { type ActivePage, pageLabels } from "../data/types";
 import Activity from "./Activity";
 
-const Dashboard = () => {
+export interface SessionData {
+  user: {
+    name: string;
+    id: string;
+    balance: number;
+    pin: number;
+    bank: string;
+    createdAt: Date;
+  };
+  session: {
+    id: string;
+    createdAt: Date;
+    userId: string;
+    expiresAt: Date;
+  };
+}
+
+interface Balance {
+  balance: number;
+  loadBalance: () => Promise<void>;
+  loginStatus: boolean;
+  sessionData: SessionData | undefined;
+}
+
+const Dashboard = ({
+  balance,
+  loadBalance,
+  loginStatus,
+  sessionData,
+}: Balance) => {
   const location = useLocation();
   const segment = location.pathname.replace(/^\/\/?/, "");
   const activePage = (segment || "Home") as ActivePage;
-  const [loginStatus] = useState(() =>
-    JSON.parse(localStorage.getItem("loggedIn") || "false"),
-  );
-  const [username] = useState(
-    () => localStorage.getItem("name") || "Empty",
-  );
-  const [balance, setBalance] = useState<number>(() => {
-    const savedBalance = localStorage.getItem("balance");
-    return savedBalance ? JSON.parse(savedBalance) : 0;
-  });
+  const username = sessionData === undefined ? "empty" : sessionData.user.name;
   const navigate = useNavigate();
   useEffect(() => {
     if (loginStatus == false) {
@@ -36,7 +56,7 @@ const Dashboard = () => {
           {activePage === "Home" ? (
             <Activity />
           ) : (
-            <Outlet context={[balance, setBalance]} />
+            <Outlet context={[balance, loadBalance]} />
           )}
         </div>
       </main>

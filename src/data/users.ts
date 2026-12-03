@@ -1,22 +1,22 @@
 export const Persons = {
   Samuel: {
-    fullname: 'Peter Parker',
+    fullname: "Peter Parker",
     accountNumber: 1234,
-    bank: 'FCMB'
+    bank: "FCMB",
   },
   Francis: {
-    fullname: 'Bruce Wayne',
+    fullname: "Bruce Wayne",
     accountNumber: 2345,
-    bank: 'WEMA'
+    bank: "WEMA",
   },
   Edidiong: {
-    fullname: 'Clark Kent',
+    fullname: "Clark Kent",
     accountNumber: 5678,
-    bank: 'Fidelity'
+    bank: "Fidelity",
   },
   Ekemini: {
-    fullname: 'Lois Lane',
+    fullname: "Lois Lane",
     accountNumber: 6789,
-    bank: 'Access'
-  }
-}
+    bank: "Access",
+  },
+};

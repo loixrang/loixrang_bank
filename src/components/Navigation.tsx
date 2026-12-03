@@ -28,7 +28,9 @@ const NavigateLinks = ({ activePage }: HeaderProps) => {
       {navItems("Transfer", pageLabels.Transfer)}
       {navItems("Deposit", pageLabels.Deposit)}
       {navItems("History", pageLabels.History)}
-      <li className="logout" onClick={logout}>Logout</li>
+      <li className="logout" onClick={logout}>
+        Logout
+      </li>
     </>
   );
 };

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import bankIllustration from "../../src/assets/images/hero-bank-illustration.svg"
+import bankIllustration from "../../src/assets/images/hero-bank-illustration.svg";
 
 interface Info {
   name: string;
@@ -11,7 +11,7 @@ const Banner = ({ name, balance }: Info) => {
 
   const viewBalance = () => {
     const getElement = (q: string) => document.getElementById(q) as HTMLElement;
-    
+
     if (!balanceHidden) {
       getElement("balance").textContent = `${balance}`;
       getElement("view-balance").textContent = `Hide Balance`;
@@ -38,7 +38,8 @@ const Banner = ({ name, balance }: Info) => {
             {balance}
           </span>
         </p>
-        <button onClick={viewBalance}
+        <button
+          onClick={viewBalance}
           id="view-balance"
           className="bg-[#5B35D5] hover:opacity-90 active:opacity-80 px-3 py-2 rounded-md cursor-pointer"
         >
@@ -46,11 +47,7 @@ const Banner = ({ name, balance }: Info) => {
         </button>
       </div>
       <div className="w-1/4 flex items-center justify-center">
-        <img
-          className="w-full h-full"
-          src={bankIllustration}
-          alt=""
-        />
+        <img className="w-full h-full" src={bankIllustration} alt="" />
       </div>
     </div>
   );

@@ -1,16 +1,25 @@
-import { useState } from "react";
+import axios from "axios";
+import { useEffect, useState } from "react";
+
+interface Transaction {
+  description: string;
+}
 
 const Recents = () => {
-  const [transactions] = useState<string[]>(() => {
-    try {
-      const savedTransactions = JSON.parse(
-        localStorage.getItem("history") || "[]",
-      );
-      return Array.isArray(savedTransactions) ? savedTransactions : [];
-    } catch {
-      return [];
-    }
-  });
+  const [transactions, setTransaction] = useState<Transaction[]>([]);
+  
+    const savedTransactions = async () => {
+      try {
+        const userHistory = await axios.get("/api/history");
+        setTransaction(userHistory.data);
+      } catch (error) {
+        console.error("Failed to fetch transaction history:", error);
+      }
+    };
+
+    useEffect(() => {
+        savedTransactions();
+      }, []);
 
   return (
     <section id="history" className="p-5">
@@ -20,7 +29,7 @@ const Recents = () => {
 
       <ul id="list">
         {transactions.map((transaction, index) => (
-          <li key={index}>{transaction}</li>
+          <li key={index}>{transaction.description}</li>
         ))}
       </ul>
 

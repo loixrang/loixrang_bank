@@ -1,18 +1,28 @@
 import { useState } from "react";
-import { useOutletContext } from "react-router-dom";
-import { Persons } from "../../data/users";
+import axios from "axios";
 
-const Transfer = () => {
-  const [balance, setBalance] =
-    useOutletContext<[number, React.Dispatch<React.SetStateAction<number>>]>();
-  const [recent, setHistory] = useState<string[]>(() =>
-    JSON.parse(localStorage.getItem("history") || "[]"),
-  );
+interface Balance {
+  loadBalance: () => Promise<void>;
+  getBalance: number;
+}
+
+const Transfer = ({ loadBalance, getBalance }: Balance) => {
+  const balance = Number(getBalance);
   const [checkPass, setCheckPass] = useState(false);
   const [transferScreen, setTransferScreen] = useState(true);
   const [message, setMessage] = useState("");
   const [bankName, setBankName] = useState<string>("FCMB");
   const [accountNumber, setAccountNumber] = useState<number>(0);
+  const [pin, setPin] = useState<number>();
+  const [accId, setAccId] = useState<number>();
+  function styling(
+    style: CSSStyleDeclaration,
+    scale: number,
+    color: string,
+  ): void {
+    style.transform = `scale(${scale})`;
+    style.border = `2px solid ${color}`;
+  }
   const handleAccountNumber = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (isNaN(Number(e.target.value))) {
       e.target.style.transform = "scale(1.05)";
@@ -26,18 +36,26 @@ const Transfer = () => {
   const handleBankName = (e: React.ChangeEvent<HTMLSelectElement>) => {
     setBankName(e.target.value);
   };
-  const checkDetails = () => {
-    for (const details of Object.values(Persons)) {
-      if (
-        accountNumber === details.accountNumber &&
-        bankName === details.bank
-      ) {
-        setMessage(details.fullname);
-        setCheckPass(true);
-        return;
-      } else {
-        setMessage("Account doesn't exist");
-      }
+  const handlePin = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (isNaN(Number(e.target.value))) {
+      styling(e.target.style, 1.05, "red");
+      return;
+    } else {
+      styling(e.target.style, 1, "blue");
+      setPin(Number(e.target.value));
+    }
+  };
+  const checkDetails = async () => {
+    try {
+      const name = await axios.post("/api/transfer/verify", {
+        accountNumber: accountNumber,
+        bank: bankName,
+      });
+      setMessage(`${name.data.name}`);
+      setAccId(name.data.id);
+      setCheckPass(true);
+    } catch {
+      setMessage("Account doesn't exist");
     }
   };
   const next = () => {
@@ -45,29 +63,36 @@ const Transfer = () => {
     setAccountNumber(0);
     setMessage("");
   };
-  const handleTransfer = () => {
-    if (accountNumber < 100) {
+  const handleTransfer = async () => {
+    if (pin === undefined) {
+      setMessage("Pin is empty");
+    } else if (accountNumber < 100) {
       setMessage(`Amount below N100`);
       setAccountNumber(0);
       return;
     } else if (balance < accountNumber) {
       setMessage(`Number above balance`);
       setAccountNumber(0);
+    } else if (pin < 1000 || pin > 9999) {
+      setMessage("Enter a 4 digit pin");
     } else if (accountNumber <= balance && balance >= 100) {
-      const newBalance = balance - accountNumber;
-      setBalance(newBalance);
-      localStorage.setItem("balance", JSON.stringify(newBalance));
-      setMessage(`Your transfer of N${accountNumber} has been succesfull`);
-      let activity: string[] = [
-        ...recent,
-        `Your transferred N${accountNumber}`,
-      ];
-      localStorage.setItem("history", JSON.stringify(activity));
-      setHistory(activity);
-      setTransferScreen(true);
-      setAccountNumber(0);
-      setMessage("");
-      setCheckPass(false);
+      try {
+        console.log(accId)
+        await axios.post("api/transfer", {
+          amount: accountNumber,
+          pin: pin,
+          accId: accId,
+        });
+        loadBalance();
+        setMessage(`Your transfer of N${accountNumber} has been succesfull`);
+        setTransferScreen(true);
+        setAccountNumber(0);
+        setPin(0)
+        setMessage("");
+        setCheckPass(false);
+      } catch {
+        setMessage("Wrong pin, try again");
+      }
     }
   };
   return (
@@ -138,6 +163,20 @@ const Transfer = () => {
             id="tr-amount"
             value={accountNumber}
             onChange={handleAccountNumber}
+          />
+          <label
+            className="block py-3 font-semibold text-[#17213D] text-2xl"
+            htmlFor="wd-pin"
+          >
+            Pin:
+          </label>
+          <input
+            className="w-40 rounded-lg block p-2 focus:outline-none border-2 border-[#5B35D5]"
+            type="text"
+            id="wd-pin"
+            placeholder="Enter 4-digit PIN"
+            value={pin}
+            onChange={handlePin}
           />
           <button
             className="font-bold text-lg bg-[#5B35D5] my-3 px-4 py-2 rounded-lg text-white cursor-pointer"
